@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blindbox.mapper.NoticeMapper">
+
+    <select id="selectAll" resultType="com.blindbox.entity.Notice">
+        SELECT * FROM notice
+        WHERE 1=1
+        <if test="title != null and title != ''">
+            AND title LIKE CONCAT('%', #{title}, '%')
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.blindbox.entity.Notice">
+        SELECT * FROM notice WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.blindbox.entity.Notice" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO notice (title, content, status)
+        VALUES (#{title}, #{content}, #{status})
+    </insert>
+
+    <update id="updateById" parameterType="com.blindbox.entity.Notice">
+        UPDATE notice
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM notice WHERE id = #{id}
+    </delete>
+
+    <select id="selectActive" resultType="com.blindbox.entity.Notice">
+        SELECT * FROM notice WHERE status = 1 ORDER BY create_time DESC LIMIT 5
+    </select>
+
+</mapper>

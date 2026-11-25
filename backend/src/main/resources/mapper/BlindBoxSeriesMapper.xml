@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blindbox.mapper.BlindBoxSeriesMapper">
+
+    <select id="selectAll" resultType="com.blindbox.entity.BlindBoxSeries">
+        SELECT * FROM blind_box_series
+        WHERE 1=1
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.blindbox.entity.BlindBoxSeries">
+        SELECT * FROM blind_box_series WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.blindbox.entity.BlindBoxSeries" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO blind_box_series (name, cover, price, description, status)
+        VALUES (#{name}, #{cover}, #{price}, #{description}, #{status})
+    </insert>
+
+    <update id="updateById" parameterType="com.blindbox.entity.BlindBoxSeries">
+        UPDATE blind_box_series
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="cover != null">cover = #{cover},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM blind_box_series WHERE id = #{id}
+    </delete>
+
+</mapper>

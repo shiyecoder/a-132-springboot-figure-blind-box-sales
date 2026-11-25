@@ -1,0 +1,39 @@
+# 服务器配置
+server:
+  port: 8082
+
+# Spring配置
+spring:
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/blindbox?useSSL=false&useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  # 文件上传配置
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.blindbox.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+# PageHelper分页插件配置
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+
+# 自定义文件上传路径
+file:
+  upload:
+    path: "${user.dir}/"
+
+# 日志配置
+logging:
+  level:
+    com.blindbox.mapper: debug

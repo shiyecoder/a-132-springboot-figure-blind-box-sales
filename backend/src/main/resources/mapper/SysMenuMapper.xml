@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.blindbox.mapper.SysMenuMapper">
+
+    <select id="selectAll" resultType="com.blindbox.entity.SysMenu">
+        SELECT * FROM sys_menu ORDER BY sort_order
+    </select>
+
+    <select id="selectById" parameterType="java.lang.Long" resultType="com.blindbox.entity.SysMenu">
+        SELECT * FROM sys_menu WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.blindbox.entity.SysMenu" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_menu (name, path, component, icon, sort_order, parent_id, hidden)
+        VALUES (#{name}, #{path}, #{component}, #{icon}, #{sortOrder}, #{parentId}, #{hidden})
+    </insert>
+
+    <update id="updateById" parameterType="com.blindbox.entity.SysMenu">
+        UPDATE sys_menu
+        SET name = #{name}, path = #{path}, component = #{component}, icon = #{icon},
+            sort_order = #{sortOrder}, parent_id = #{parentId}, hidden = #{hidden}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM sys_menu WHERE id = #{id}
+    </delete>
+
+    <select id="selectByRoleId" parameterType="java.lang.Long" resultType="com.blindbox.entity.SysMenu">
+        SELECT m.*
+        FROM sys_menu m
+        INNER JOIN sys_role_menu rm ON m.id = rm.menu_id
+        WHERE rm.role_id = #{roleId}
+        ORDER BY m.sort_order
+    </select>
+
+</mapper>
